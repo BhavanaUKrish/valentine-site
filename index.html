@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Love ❤️</title>
+
+<style>
+body{
+    margin:0;
+    font-family:'Segoe UI',sans-serif;
+    background:linear-gradient(120deg,#ff9a9e,#fad0c4);
+    overflow-x:hidden;
+    text-align:center;
+}
+
+/* Opening screen */
+#intro{
+    position:fixed;
+    top:0;left:0;
+    width:100%;
+    height:100%;
+    background:#ff4d79;
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    z-index:10;
+}
+
+button{
+    padding:14px 25px;
+    border:none;
+    border-radius:30px;
+    background:white;
+    color:#ff4d79;
+    font-size:18px;
+    cursor:pointer;
+}
+
+section{
+    padding:60px 20px;
+}
+
+.gallery img{
+    width:220px;
+    margin:10px;
+    border-radius:15px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.2);
+}
+
+video{
+    width:300px;
+    border-radius:15px;
+    margin:15px;
+}
+
+.letter{
+    max-width:600px;
+    margin:auto;
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    box-shadow:0 4px 12px rgba(0,0,0,0.15);
+    line-height:1.6;
+}
+
+/* Secret hearts */
+.heart{
+    font-size:30px;
+    cursor:pointer;
+    margin:15px;
+    display:inline-block;
+}
+
+.hiddenMsg{
+    display:none;
+    background:white;
+    padding:15px;
+    border-radius:12px;
+    margin-top:10px;
+}
+
+/* floating hearts animation */
+.floating{
+    position:fixed;
+    bottom:-50px;
+    font-size:20px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    from{transform:translateY(0);}
+    to{transform:translateY(-110vh);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎵 Music -->
+<audio id="music" loop>
+    <source src="music.mpeg" type="audio/mpeg">
+</audio>
+
+<!-- 💌 Opening Surprise Screen -->
+<div id="intro">
+    <h1>I made something for you ❤️</h1>
+    <p>Click to open your surprise</p>
+    <button onclick="start()">Open My Heart</button>
+</div>
+
+<!-- 🌸 Main Website -->
+<section>
+    <h1>Happy Valentine’s Day ❤️</h1>
+    <p>This space holds our memories, my words, and little secrets for you…</p>
+</section>
+
+<section>
+    <h2>📸 Our Memories</h2>
+    <div class="gallery">
+        <img src="photo1.jpg">
+        <img src="photo2.jpg">
+        <img src="photo3.jpg">
+        <img src="photo4.jpg">
+    </div>
+</section>
+
+<section>
+    <h2>🎥 Our Moments</h2>
+    <video controls>
+        <source src="video1.mp4" type="video/mp4">
+    </video>
+    <video controls>
+        <source src="video2.mp4" type="video/mp4">
+    </video>
+    <video controls>
+        <source src="video3.mp4" type="video/mp4">
+    </video>
+    <video controls>
+        <source src="video4.mp4" type="video/mp4">
+    </video>
+    <video controls>
+        <source src="video5.mp4" type="video/mp4">
+    </video>
+    
+</section>
+
+<section>
+    <h2>💌 A Letter For You</h2>
+    <div class="letter">
+        From the day we met, my world changed quietly but beautifully.  
+        You became my comfort, my happiness, and my safe place.  
+        I don’t just love you — I choose you, every single day. ❤️
+    </div>
+</section>
+
+<section>
+    <h2>💖 Tap the hearts… they hold secrets</h2>
+
+    <div class="heart" onclick="toggle('m1')">❤️</div>
+    <div id="m1" class="hiddenMsg">You are my favourite person.</div>
+
+    <div class="heart" onclick="toggle('m2')">💗</div>
+    <div id="m2" class="hiddenMsg">I still get butterflies around you.</div>
+
+    <div class="heart" onclick="toggle('m3')">💞</div>
+    <div id="m3" class="hiddenMsg">Forever sounds perfect with you.</div>
+</section>
+
+<section>
+    <h2>Final Message 💘</h2>
+    <p>No matter where life takes us… I want it to be with you.</p>
+</section>
+
+<script>
+function start(){
+    document.getElementById("intro").style.display="none";
+    document.getElementById("music").play();
+    createHearts();
+}
+
+function toggle(id){
+    let el=document.getElementById(id);
+    el.style.display = el.style.display==="block" ? "none":"block";
+}
+
+/* floating hearts */
+function createHearts(){
+    setInterval(()=>{
+        let heart=document.createElement("div");
+        heart.className="floating";
+        heart.innerHTML="❤";
+        heart.style.left=Math.random()*100+"vw";
+        heart.style.fontSize=(15+Math.random()*25)+"px";
+        document.body.appendChild(heart);
+
+        setTimeout(()=>heart.remove(),8000);
+    },500);
+}
+</script>
+
+</body>
+</html>
